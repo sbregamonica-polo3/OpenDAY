@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Indirizzo SIA – Sistemi Informativi Aziendali | Open Day</title>
+  <style>
+    /* ==========================================================================
+       VARIABILI E TEMA (Palette Pulita: Blu Profondo, Turchese, Accento Ambra)
+       ========================================================================== */
+    :root {
+      --bg-body: #f6f9fc;
+      --bg-surface: #ffffff;
+      --bg-surface-alt: #ebf2f7;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --primary: #0b5ed7;
+      --primary-dark: #084298;
+      --secondary: #0d9488;
+      --accent: #f59e0b;
+      --accent-dark: #b45309;
+      --border: #dbe5f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --shadow-hover: 0 14px 36px rgba(11, 94, 215, 0.14);
+      --radius: 16px;
+      --success: #15803d;
+      --danger: #b91c1c;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-body: #090e1a;
+        --bg-surface: #131c31;
+        --bg-surface-alt: #1b2640;
+        --text-main: #f1f5f9;
+        --text-muted: #94a3b8;
+        --primary: #38bdf8;
+        --primary-dark: #0284c7;
+        --secondary: #2dd4bf;
+        --accent: #fbbf24;
+        --accent-dark: #f59e0b;
+        --border: #263450;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --shadow-hover: 0 14px 36px rgba(56, 189, 248, 0.18);
+      }
+    }
+
+    /* ==========================================================================
+       RESET E TIPOGRAFIA (Ottimizzata per LIM e Smartphone)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 18px;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       NAVIGAZIONE FISSA IN ALTO
+       ========================================================================== */
+    header.navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .school-logo-link {
+      display: inline-flex;
+      align-items: center;
+      background-color: #ffffff;
+      padding: 0.25rem 0.6rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .school-logo-link:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .school-logo-img {
+      height: 38px;
+      width: auto;
+      display: block;
+    }
+
+    .school-logo-fallback {
+      display: none;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #0b5ed7;
+      padding: 0.15rem 0.25rem;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      letter-spacing: -0.3px;
+    }
+
+    .brand span {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .brand span {
+        color: #090e1a;
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.85rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: var(--bg-surface-alt);
+      color: var(--primary);
+    }
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, #0a3d8f 0%, #0b7a75 100%);
+      color: #ffffff;
+      padding: 5rem 1.25rem 5.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.35rem);
+      line-height: 1.12;
+      margin-bottom: 1.1rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+
+    .hero-slogan {
+      font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+      font-weight: 700;
+      color: #fde047;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      max-width: 700px;
+      margin: 0 auto 2.25rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.6;
+    }
+
+    .btn-cta {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 1.02rem;
+      padding: 0.95rem 2.1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn-cta:hover {
+      background-color: #fbbf24;
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       STRUTTURA SEZIONI
+       ========================================================================== */
+    section {
+      padding: 4.5rem 1.25rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--secondary);
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.78rem;
+      letter-spacing: 1.4px;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      color: var(--text-main);
+      margin-bottom: 0.85rem;
+      line-height: 1.18;
+      letter-spacing: -0.4px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. COS'È L'INDIRIZZO SIA (4 PILASTRI TIPOGRAFICI PULITI)
+       ========================================================================== */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+      position: relative;
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .pillar-num {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--bg-surface-alt);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .pillar-card h3 {
+      font-size: 1.3rem;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       3. COSA SI STUDIA (SCHEDE PULITE SENZA CODICE E SENZA ICONE)
+       ========================================================================== */
+    .study-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-small {
+      background: var(--bg-surface);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 0.45rem 1.1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-small:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .study-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .study-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.25s, border-color 0.25s;
+    }
+
+    .study-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--primary);
+    }
+
+    .study-card-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.4rem 1.6rem;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .study-title-wrap h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 0.3rem;
+    }
+
+    .study-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      background: var(--bg-surface-alt);
+      color: var(--secondary);
+    }
+
+    .toggle-indicator {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-surface-alt);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      transition: transform 0.25s, background-color 0.25s, color 0.25s;
+    }
+
+    .study-card.open .toggle-indicator {
+      transform: rotate(45deg);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .study-card-body {
+      display: none;
+      padding: 0 1.6rem 1.6rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.96rem;
+    }
+
+    .study-card.open .study-card-body {
+      display: block;
+      padding-top: 1.25rem;
+    }
+
+    .study-card-body p {
+      margin-bottom: 0.9rem;
+    }
+
+    .study-card-body ul {
+      margin: 0.5rem 0 1rem 1.2rem;
+      color: var(--text-muted);
+    }
+
+    .study-card-body li {
+      margin-bottom: 0.45rem;
+    }
+
+    .study-card-body li strong {
+      color: var(--text-main);
+    }
+
+    .analogy-box {
+      background-color: var(--bg-surface-alt);
+      border-left: 4px solid var(--secondary);
+      padding: 0.9rem 1.15rem;
+      border-radius: 0 10px 10px 0;
+      margin: 1.05rem 0 0;
+      font-size: 0.94rem;
+    }
+
+    .analogy-box strong {
+      color: var(--secondary);
+    }
+
+    /* ==========================================================================
+       WIDGET INTERATTIVI (Sfide pratiche)
+       ========================================================================== */
+    .interactive-box {
+      background: var(--bg-surface-alt);
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .interactive-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .interactive-box h4 {
+      font-size: 1.02rem;
+      color: var(--text-main);
+      margin-bottom: 0.55rem;
+    }
+
+    .interactive-box input[type="text"] {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-action:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-choice {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-right: 0.5rem;
+      margin-top: 0.4rem;
+      transition: all 0.2s;
+    }
+
+    .btn-choice:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .feedback-msg {
+      margin-top: 0.8rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      background: var(--bg-surface);
+    }
+
+    .privacy-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.65rem;
+      display: block;
+    }
+
+    .pwd-meter {
+      height: 8px;
+      width: 100%;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 0.5rem 0 0.7rem;
+    }
+
+    .pwd-meter-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.3s, background-color 0.3s;
+    }
+
+    /* ==========================================================================
+       4. PERCORSO NEL TEMPO
+       ========================================================================== */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .timeline-step {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      box-shadow: var(--shadow);
+    }
+
+    .timeline-step.step-2 { border-top-color: var(--secondary); }
+    .timeline-step.step-3 { border-top-color: var(--accent); }
+
+    .step-badge {
+      display: inline-block;
+      background: var(--bg-surface-alt);
+      color: var(--primary);
+      font-weight: 800;
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 0.85rem;
+    }
+
+    .timeline-step h3 {
+      font-size: 1.28rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .timeline-step ul {
+      margin-left: 1.15rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .timeline-step li {
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-step li strong {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       5. CERTIFICAZIONI CISCO (CCNA PRIMA DI CYBERSECURITY)
+       ========================================================================== */
+    .cisco-banner {
+      background: var(--bg-surface);
+      border: 2px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cisco-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin: 1.75rem 0;
+    }
+
+    .cisco-item {
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .cisco-item h4 {
+      color: var(--secondary);
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .cisco-item p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .cisco-highlight {
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1rem;
+      padding-top: 0.5rem;
+    }
+
+    /* ==========================================================================
+       6. VISITE AZIENDALI, PROGETTI E CONCORSI
+       ========================================================================== */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .project-card h3 {
+      font-size: 1.18rem;
+      color: var(--primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .project-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .award-link {
+      display: inline-block;
+      margin-top: 1.1rem;
+      padding: 0.55rem 1rem;
+      background-color: var(--bg-surface-alt);
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .award-link:hover {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       7. SBOCCHI DOPO IL DIPLOMA
+       ========================================================================== */
+    .outcomes-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 2rem;
+    }
+
+    .outcome-group {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .outcome-group h3 {
+      font-size: 1.3rem;
+      margin-bottom: 1.25rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--bg-surface-alt);
+      padding-bottom: 0.65rem;
+    }
+
+    .outcome-list {
+      list-style: none;
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .outcome-list li {
+      padding-left: 1rem;
+      border-left: 3px solid var(--secondary);
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    .outcome-list li strong {
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    footer.site-footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 1.25rem;
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE
+       ========================================================================== */
+    @media (max-width: 640px) {
+      html { font-size: 16px; }
+      .hero { padding: 3.5rem 1rem 4rem; }
+      section { padding: 3.25rem 1rem; }
+      .study-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       NAVIGAZIONE FISSA IN ALTO CON LOGO POLO 3 FANO
+       ======================================================================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand-group">
+        <a href="https://www.polotrefano.edu.it/" target="_blank" rel="noopener noreferrer" class="school-logo-link" aria-label="Sito web Polo 3 Fano">
+          <img
+            src="https://www.polotrefano.edu.it/wp-content/uploads/2023/09/logo-polo3-fano.png"
+            alt="Logo Polo 3 Fano"
+            class="school-logo-img"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';"
+          >
+          <span class="school-logo-fallback">Polo 3 Fano</span>
+        </a>
+        <a href="#top" class="brand" aria-label="Torna all'inizio">
+          Indirizzo SIA <span>Open Day</span>
+        </a>
+      </div>
+
+      <nav aria-label="Menu principale">
+        <ul class="nav-links">
+          <li><a href="#cose-sia">Cos'è SIA</a></li>
+          <li><a href="#cosa-si-studia">Cosa si studia</a></li>
+          <li><a href="#percorso">Percorso</a></li>
+          <li><a href="#cisco">Cisco</a></li>
+          <li><a href="#progetti">Progetti</a></li>
+          <li><a href="#sbocchi">Sbocchi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ======================================================================
+         1. HERO SECTION
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-kicker">Sistemi Informativi Aziendali</div>
+        <h1 id="hero-title">Dietro le quinte del mondo digitale</h1>
+        <p class="hero-slogan">Informatica  Economia  Diritto</p>
+        <p class="hero-sub">
+          Ogni giorno usi siti web, sistemi di pagamento e intelligenza artificiale. In SIA scopri come si progettano, come fanno crescere un'azienda e quali regole proteggono i dati di tutti.
+        </p>
+        <a href="#cose-sia" class="btn-cta">
+          Scopri cosa imparerai
+        </a>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. COS'È L'INDIRIZZO SIA
+         ====================================================================== -->
+    <section id="cose-sia" class="reveal" aria-labelledby="title-cose-sia">
+      <div class="section-header">
+        <span class="section-tag">Un profilo completo</span>
+        <h2 id="title-cose-sia">Perché SIA?</h2>
+        <p>
+          La maggior parte delle persone sa solo usare la tecnologia; pochi sanno progettare sistemi che funzionano davvero nel mondo reale.</p><p>SIA unisce tre competenze che le aziende cercano insieme:
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <article class="pillar-card">
+          <span class="pillar-num">01 / SOFTWARE</span>
+          <h3>Programmi</h3>
+          <p>Parti da zero e impari a creare software, siti web e applicazioni reali, trasformando un'idea in uno strumento funzionante.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">02 / INFORMAZIONI</span>
+          <h3>Dati</h3>
+          <p>Organizzi grandi archivi digitali e usi l'analisi dei dati e l'intelligenza artificiale per capire cosa succede e decidere meglio.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">03 / STRATEGIA</span>
+          <h3>Aziende</h3>
+          <p>Capisci come guadagna, si organizza e innova un'impresa moderna, gestendo ordini, clienti e magazzino con software professionali.</p>
+        </article>
+        <article class="pillar-card">
+          <span class="pillar-num">04 / TUTELA</span>
+          <h3>Regole</h3>
+          <p>Conosci le leggi del digitale: privacy, sicurezza informatica, contratti online e uso corretto dell'intelligenza artificiale.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. COSA SI STUDIA (10 SCHEDE CLICCABILI CON DEMO INTERATTIVE)
+         ====================================================================== -->
+    <section id="cosa-si-studia" class="reveal" aria-labelledby="title-studio">
+      <div class="section-header">
+        <span class="section-tag">Laboratori e materie</span>
+        <h2 id="title-studio">Cosa impari a fare in SIA?</h2>
+        <p>Apri le schede per scoprire come si lavora in laboratorio e metterti subito alla prova con tre test interattivi.</p>
+      </div>
+
+      <div class="study-controls">
+        <button type="button" class="btn-small" id="btn-expand-all">Apri tutte le schede</button>
+        <button type="button" class="btn-small" id="btn-collapse-all">Chiudi tutte le schede</button>
+      </div>
+
+      <div class="study-grid">
+
+        <!-- CARD 1: Progettazione software e Python -->
+        <article class="study-card open">
+          <button type="button" class="study-card-header" aria-expanded="true">
+            <div class="study-title-wrap">
+              <h3>Progettazione software e Python</h3>
+              <span class="study-badge">Informatica • Primi passi</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Programmare non significa scrivere formule misteriose, ma insegnare al computer a risolvere un problema passo dopo passo (l'<strong>algoritmo</strong>). Si inizia con <strong>Python</strong>, un linguaggio moderno, chiaro e perfetto per chi parte da zero, utilizzato anche nei progetti di intelligenza artificiale.
+            </p>
+            <div class="analogy-box">
+              <strong>In pratica:</strong> Un programma è come una ricetta precisa: se dai al computer istruzioni chiare nell'ordine giusto, lui esegue calcoli e controlli in una frazione di secondo.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 2: HTML e CSS -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>HTML e CSS</h3>
+              <span class="study-badge">Informatica • Web Design</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Impari a costruire siti web curati nei minimi dettagli: <strong>HTML</strong> crea l'ossatura della pagina (titoli, testi, immagini, pulsanti), mentre <strong>CSS</strong> definisce colori, stile grafico e adattamento allo schermo dello smartphone.
+            </p>
+            <div class="analogy-box">
+              <strong>Guarda questa pagina:</strong> Tutto quello che stai vedendo ora sulla LIM o sul telefono è costruito esattamente con HTML e CSS.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 3: PHP -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>PHP e applicazioni web dinamiche</h3>
+              <span class="study-badge">Informatica • Sviluppo Web</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Un sito statico mostra sempre le stesse cose a tutti. Con <strong>PHP</strong> colleghi le pagine web ai dati: impari come funzionano davvero le aree riservate con login, i carrelli degli e-commerce e gli ordini online.
+            </p>
+            <div class="analogy-box">
+              <strong>Come funziona:</strong> PHP lavora dietro le quinte sul server: riceve la tua richiesta, cerca i dati giusti in archivio e costruisce al volo la pagina personalizzata per te.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 4: SQL e basi di dati -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>SQL e basi di dati</h3>
+              <span class="study-badge">Informatica • Database</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Ogni app o negozio online conserva migliaia di informazioni su utenti, articoli e acquisti. Con <strong>SQL</strong> progetti archivi digitali ordinati e impari a interrogarli per trovare subito ciò che cerchi (ad esempio tutti gli ordini di un cliente o i prodotti in offerta).
+            </p>
+            <div class="analogy-box">
+              <strong>In parole semplici:</strong> Un database è un grande archivio digitale super ordinato; SQL è il linguaggio con cui gli fai domande dirette e ottieni risposte immediate.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 5: GESTIONE DEI DATI IN AZIENDA -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>Gestione dei dati in azienda</h3>
+              <span class="study-badge">Informatica + Economia</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Oggi i dati sono la risorsa più preziosa di un'impresa. Impari a gestirli in ogni fase:
+            </p>
+            <ul>
+              <li><strong>Raccolta e organizzazione:</strong> registrare vendite, ordini e clienti senza errori.</li>
+              <li><strong>Qualità del dato:</strong> controllare che le informazioni siano aggiornate, complete e affidabili.</li>
+              <li><strong>Protezione:</strong> eseguire copie di sicurezza (<em>backup</em>) e stabilire chi può accedere alle informazioni riservate.</li>
+              <li><strong>Analisi per decidere:</strong> trasformare numeri grezzi in grafici e report chiari per capire cosa funziona meglio.</li>
+            </ul>
+            <div class="analogy-box">
+              <strong>Il paragone:</strong> Gestire i dati è come amministrare il magazzino di un negozio: ogni scatola deve essere al posto giusto, contata con precisione e chiusa a chiave.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 6: DIRITTO E DATI (+ MINI-QUIZ INTERATTIVO) -->
+        <!-- VERIFICARE CON IL DOCENTE DI DIRITTO -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>Diritto e Dati nel mondo digitale</h3>
+              <span class="study-badge">Diritto • Regole del Digitale</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Chi progetta software e gestisce dati deve conoscere le regole. In SIA studi il diritto applicato alla rete:
+            </p>
+            <ul>
+              <li><strong>Privacy e GDPR:</strong> il diritto di decidere chi può usare i tuoi dati personali, il consenso e le informative.</li>
+              <li><strong>Commercio elettronico:</strong> come funzionano gli acquisti, i contratti e le tutele online.</li>
+              <li><strong>Diritto d'autore:</strong> protezione di software, immagini, musica e contenuti digitali.</li>
+              <li><strong>Responsabilità e sicurezza:</strong> cosa rischia un'azienda in caso di furto di dati (<em>data breach</em>) e cenni generali sui reati informatici.</li>
+            </ul>
+            <div class="analogy-box">
+              <strong>Perché conta:</strong> Le leggi sono le regole del gioco: anche chi progetta software deve conoscerle per non mettere a rischio le persone e l'azienda.
+            </div>
+
+            <!-- MINI-QUIZ INTERATTIVO: Dato personale o no? -->
+            <div class="interactive-box" id="privacy-quiz">
+              <span class="interactive-label">Mettiti alla prova</span>
+              <h4>Sfida Privacy: Dato personale o no?</h4>
+              <p id="quiz-question" style="font-weight:700; margin-bottom:0.4rem;">Esempio 1 di 5: "Nome e cognome"</p>
+              <div>
+                <button type="button" class="btn-choice" onclick="answerQuiz(true)">Sì, è dato personale</button>
+                <button type="button" class="btn-choice" onclick="answerQuiz(false)">No, non lo è</button>
+              </div>
+              <div id="quiz-feedback" class="feedback-msg" style="display:none;"></div>
+              <button type="button" class="btn-action" id="quiz-next" style="display:none; margin-top:0.75rem;" onclick="nextQuiz()">Prossimo esempio</button>
+              <span class="privacy-note">Attività locale nel browser: nessuna risposta viene salvata o inviata.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 7: ERP e CRM -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>ERP e CRM (Software Gestionali)</h3>
+              <span class="study-badge">Economia + Informatica</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Le aziende moderne usano piattaforme integrate chiamate <strong>ERP</strong> (per coordinare tutta l'impresa) e <strong>CRM</strong> (per curare la relazione con i clienti).
+            </p>
+            <ul>
+              <li><strong>Moduli collegati:</strong> vendite, acquisti, magazzino, contabilità e assistenza clienti si aggiornano in tempo reale.</li>
+              <li><strong>Responsabilità sui dati:</strong> dentro ERP e CRM sono custoditi moltissimi dati personali dei clienti (indirizzi, storico acquisti, preferenze), che vanno protetti nel pieno rispetto della privacy.</li>
+            </ul>
+            <div class="analogy-box">
+              <strong>In parole semplici:</strong> L'ERP è il sistema nervoso dell'azienda: quando parte un ordine in negozio, avvisa subito il magazzino e prepara la fattura.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 8: INTELLIGENZA ARTIFICIALE NELLE AZIENDE (+ MINI-DEMO) -->
+        <!-- VERIFICARE CON IL DOCENTE DI DIRITTO (per la parte sull'AI Act e diritto d'autore) -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>Intelligenza Artificiale nelle aziende</h3>
+              <span class="study-badge">Informatica + Economia + Diritto</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              L'Intelligenza Artificiale (IA) non pensa come un essere umano: è un insieme di algoritmi (spesso sviluppati in <strong>Python</strong>) che analizzano enormi quantità di dati per individuare schemi e fare previsioni.
+            </p>
+            <div class="analogy-box">
+              <strong>Come impara l'IA:</strong> È come uno studente che si allena con migliaia di esercizi: più esempi corretti vede, più diventa preciso. Ma se i dati di partenza sono sbagliati, anche l'IA sbaglia.
+            </div>
+            <p><strong>Dove si usa davvero in azienda:</strong></p>
+            <ul>
+              <li>Assistenti virtuali e chatbot per rispondere ai clienti 24 ore su 24.</li>
+              <li>Previsione delle vendite e gestione intelligente delle scorte in magazzino.</li>
+              <li>Rilevamento di frodi nei pagamenti e automazione di compiti ripetitivi.</li>
+            </ul>
+            <p>
+              <strong>Uso critico e regole:</strong> Impari a verificare sempre le risposte dell'IA, riconoscere i pregiudizi nei dati (<em>bias</em>), tutelare privacy e diritto d'autore, rispettando i principi delle regole europee (<strong>AI Act</strong>) su trasparenza e controllo umano.
+            </p>
+
+            <!-- MINI-DEMO IA: Classificatore recensioni -->
+            <div class="interactive-box">
+              <span class="interactive-label">Simulazione pratica</span>
+              <h4>Testa un mini-classificatore di recensioni</h4>
+              <p style="font-size:0.88rem;">Scrivi una breve opinione su una gelateria (es. <em>"Gelato buonissimo e personale gentilissimo"</em> oppure <em>"Servizio lento e cono caro"</em>):</p>
+              <input type="text" id="ai-input" placeholder="Scrivi qui una recensione di prova..." aria-label="Scrivi una recensione di prova">
+              <button type="button" class="btn-action" onclick="analyzeReview()">Analizza recensione</button>
+              <div id="ai-result" class="feedback-msg" style="display:none;"></div>
+              <span class="privacy-note">Nota: questa demo riconosce parole chiave predefinite. L'IA reale è molto più complessa e apprende da grandi archivi di dati. Nessun testo viene salvato o inviato.</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 9: Progetto delle reti e Cisco CCNA (PRIMA DELLA SICUREZZA) -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>Progetto delle reti e Cisco CCNA</h3>
+              <span class="study-badge">Informatica • Cisco Academy</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Come viaggiano i dati da uno smartphone o da un ufficio fino all'altra parte del mondo? Impari a progettare e configurare la rete di un'azienda usando apparati reali e simulatori professionali.
+            </p>
+            <ul>
+              <li><strong>Switch e Router:</strong> lo <em>switch</em> mette in comunicazione i computer nello stesso edificio; il <em>router</em> instrada i pacchetti dati verso Internet.</li>
+              <li><strong>Percorso Cisco CCNA (1, 2 e 3):</strong> in laboratorio si affrontano i moduli <em>Introduction to Networks</em>, <em>Switching, Routing, and Wireless Essentials</em> ed <em>Enterprise Networking, Security, and Automation</em>, che preparano alla certificazione internazionale CCNA.</li>
+            </ul>
+            <div class="analogy-box">
+              <strong>In pratica:</strong> Progettare una rete è come disegnare le strade e gli svincoli di una città digitale, facendo in modo che i dati arrivino sempre a destinazione veloci e senza ingorghi.
+            </div>
+          </div>
+        </article>
+
+        <!-- CARD 10: Sicurezza informatica (+ TEST PASSWORD) -->
+        <article class="study-card">
+          <button type="button" class="study-card-header" aria-expanded="false">
+            <div class="study-title-wrap">
+              <h3>Sicurezza informatica e Cybersecurity</h3>
+              <span class="study-badge">Informatica • Cisco Academy</span>
+            </div>
+            <span class="toggle-indicator" aria-hidden="true">+</span>
+          </button>
+          <div class="study-card-body">
+            <p>
+              Difendere reti, computer e archivi dagli attacchi informatici è indispensabile sia per proteggere il lavoro dell'azienda sia per rispettare gli obblighi legali sulla privacy.
+            </p>
+            <ul>
+              <li><strong>Difesa attiva:</strong> creazione di password robuste, autenticazione a due fattori e riconoscimento dei tentativi di truffa (<em>phishing</em>).</li>
+              <li><strong>Corso Cisco Cybersecurity:</strong> a scuola segui il percorso di primo livello tenuto da un docente istruttore certificato <strong>Cisco Networking Academy</strong>, con rilascio di attestato riconosciuto.</li>
+            </ul>
+
+            <!-- MINI-GIOCO: Test robustezza password -->
+            <div class="interactive-box">
+              <span class="interactive-label">Laboratorio sicurezza</span>
+              <h4>Metti alla prova una password</h4>
+              <input type="text" id="pwd-input" placeholder="Digita una password inventata (non usare la tua vera)" oninput="checkPassword()" aria-label="Digita una password inventata">
+              <div class="pwd-meter" aria-hidden="true">
+                <div class="pwd-meter-fill" id="pwd-bar"></div>
+              </div>
+              <div id="pwd-feedback" style="font-size:0.88rem; font-weight:700;">Usa almeno 12 caratteri combinando maiuscole, numeri e simboli.</div>
+              <span class="privacy-note">Controllo locale nel tuo browser: la password digitata non viene mai inviata né memorizzata.</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. PERCORSO NEL TEMPO (EVOLUZIONE DELLE COMPETENZE)
+         ====================================================================== -->
+    <section id="percorso" class="reveal" aria-labelledby="title-percorso">
+      <div class="section-header">
+        <span class="section-tag">Crescita graduale</span>
+        <h2 id="title-percorso">Percorso SIA</h2>
+        <p>Non serve avere esperienza precedente: parti dalle basi e costruisci competenze sempre più autonome e richieste.</p>
+      </div>
+
+      <div class="timeline-grid">
+        <article class="timeline-step">
+          <span class="step-badge">Fase 1 • Le basi</span>
+          <h3>Impari a ragionare</h3>
+          <ul>
+            <li><strong>Informatica:</strong> logica computazionale, uso evoluto degli strumenti digitali e primi programmi.</li>
+            <li><strong>Economia Aziendale:</strong> come nasce un'impresa, gli scambi commerciali e i calcoli economici.</li>
+            <li><strong>Diritto ed Economia:</strong> le regole della convivenza civile e il funzionamento del mercato.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-step step-2">
+          <span class="step-badge">Fase 2 • Il cuore del SIA</span>
+          <h3>Progetti e costruisci</h3>
+          <ul>
+            <li><strong>Informatica:</strong> programmazione in Python, web design (HTML/CSS), database relazionali, SQL e reti Cisco.</li>
+            <li><strong>Economia Aziendale:</strong> bilanci, gestione d'impresa e software gestionali ERP e CRM.</li>
+            <li><strong>Diritto:</strong> contratti, diritto commerciale, tutela della privacy (GDPR) e commercio digitale.</li>
+          </ul>
+        </article>
+
+        <article class="timeline-step step-3">
+          <span class="step-badge">Fase 3 • Verso il futuro</span>
+          <h3>Integri e innovi</h3>
+          <ul>
+            <li><strong>Informatica:</strong> applicazioni web complete (PHP + database), reti avanzate, sicurezza informatica e laboratori di Intelligenza Artificiale.</li>
+            <li><strong>Economia e Diritto:</strong> analisi dei dati per le scelte aziendali, responsabilità digitale e progetti completi per il diploma.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. CERTIFICAZIONI CISCO (CCNA 1-2-3 PRIMA DI CYBERSECURITY)
+         ====================================================================== -->
+    <section id="cisco" class="reveal" aria-labelledby="title-cisco">
+      <div class="cisco-banner">
+        <div class="section-header" style="margin-bottom:1.5rem;">
+          <span class="section-tag">Un passaporto internazionale</span>
+          <h2 id="title-cisco">Le Certificazioni Cisco Networking Academy</h2>
+          <p>
+            Grazie alla collaborazione con <strong>Cisco</strong>, leader mondiale nelle tecnologie di rete, segui i corsi direttamente a scuola con docenti istruttori certificati.
+          </p>
+        </div>
+
+        <div class="cisco-grid">
+          <div class="cisco-item">
+            <h4>CCNA 1 – Introduction to Networks</h4>
+            <p>Architettura delle reti, indirizzi IP, protocolli e configurazione dei primi router e switch.</p>
+          </div>
+          <div class="cisco-item">
+            <h4>CCNA 2 – Switching, Routing &amp; Wireless</h4>
+            <p>Gestione di reti aziendali strutturate, reti wireless sicure e collegamento tra sedi diverse.</p>
+          </div>
+          <div class="cisco-item">
+            <h4>CCNA 3 – Enterprise Networking &amp; Security</h4>
+            <p>Sicurezza avanzata delle reti d'impresa e automazione, completando la preparazione alla certificazione CCNA.</p>
+          </div>
+          <div class="cisco-item">
+            <h4>Cisco Cybersecurity (1° livello)</h4>
+            <p>Difesa dagli attacchi informatici, protezione della privacy e sicurezza dei sistemi aziendali, con rilascio di attestato ufficiale.</p>
+          </div>
+        </div>
+
+        <p class="cisco-highlight">
+          Perché fanno la differenza: sono riconosciute in tutto il mondo, valgono crediti universitari e distinguono subito il tuo curriculum.
+        </p>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. VISITE AZIENDALI, PROGETTI E CONCORSI (CON FSL)
+         ====================================================================== -->
+    <section id="progetti" class="reveal" aria-labelledby="title-progetti">
+      <div class="section-header">
+        <span class="section-tag">Oltre i banchi</span>
+        <h2 id="title-progetti">Esperienze reali, progetti e competizioni</h2>
+        <p>In SIA metti alla prova ciò che impari confrontandoti con aziende, professionisti e studenti di tutta Italia.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card">
+          <div>
+            <h3>Visite aziendali</h3>
+            <p>
+              Entri direttamente nelle aziende del territorio per vedere dal vivo come ciò che studi in classe diventa realtà.
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Progetti di classe e IA</h3>
+            <p>
+              Lavori in team per realizzare siti web, app gestionali e prototipi di analisi dati e Intelligenza Artificiale applicati a problemi concreti.
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>Incontri con professionisti</h3>
+            <p>
+              Dialoghi direttamente con chi lavora ogni giorno nei settori chiave del tuo percorso per scoprire da vicino le professioni di domani.
+            </p>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div>
+            <h3>FSL e Concorsi Nazionali</h3>
+            <p>
+              Esperienze di <strong>Formazione Scuola-Lavoro</strong> in aziende e studi professionali,  partecipazione alle gare nazionali d'indirizzo (nel 2026 <strong>3° posto  alla Gara nazionale degli Istituti Tecnici Economici indirizzo SIA)</strong>.
+            </p>
+          </div>
+          <div>
+            <a href="https://www.polotrefano.edu.it/pagine/terzo-posto-nazionale-alla-gara-degli-istituti-tecnici-economici" target="_blank" rel="noopener noreferrer" class="award-link">
+              Leggi il risultato nazionale
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SBOCCHI DOPO IL DIPLOMA
+         ====================================================================== -->
+    <section id="sbocchi" class="reveal" aria-labelledby="title-sbocchi">
+      <div class="section-header">
+        <span class="section-tag">Scegli la tua strada</span>
+        <h2 id="title-sbocchi">Dove ti porta il diploma SIA?</h2>
+        <p>Hai tutte le porte aperte: puoi proseguire all'università, specializzarti in un ITS o iniziare subito a lavorare sia settore digitale che economico.</p>
+      </div>
+
+      <div class="outcomes-wrapper">
+        <article class="outcome-group">
+          <h3>Università e Alta Formazione (ITS)</h3>
+          <ul class="outcome-list">
+<h2>Area Economica Gestionale</h2>
+            
+            <li><strong>Economia e Management:</strong> conosci già bilanci, organizzazione d'impresa e mercati.</li>
+<li><strong>Economia e Finanza:</strong> gestione delle risorse e degli investimenti.</li>
+<h2>Area Economica e Tech</h2>
+
+            <li><strong>Ingegneria Gestionale:</strong> l'unione naturale tra tecnologia e processi aziendali.</li>
+                 <li><strong>Data Science / Statistica e Big Data:</strong> per analizzare i dati e fare previsioni di mercato e lavorare con algoritmi.</li>    
+   <li><strong>Digital Management:</strong> focalizzati sulla trasformazione digitale delle imprese, e-commerce e innovazione.</li>   
+<h2>Area Informatica e Tecnologica</h2>
+<li><strong>Informatica e Ingegneria Informatica:</strong> arrivi con solide basi pratiche di programmazione e reti.</li>
+
+
+<h2>Area Giuridica</h2>
+<li><strong>Giurisprudenza:</strong> una marcia in più sul diritto delle tecnologie e della protezione dati.</li>
+<h2>ITS Accademy</h2>
+            <li> Corsi biennali post-diploma sia in ambito tecnologico/informatico che economico/gestionale</li>
+          </ul>
+        </article>
+
+        <article class="outcome-group">
+          <h3>Lavoro immediato nel digitale e in azienda</h3>
+          <ul class="outcome-list">
+            <li><strong>Addetto amministrativo e contabile con competenze IT:</strong> : gestione contabilità, fatturazione e pratiche d'ufficio tramite software gestionali.</li>
+            <li><strong>Programmatore / sviluppatore software junior:</strong> realizzazione e manutenzione di applicativi, siti web o procedure aziendali.</li>
+            <li><strong>Specialista cybersecurity junior:</strong> protezione dei sistemi e prevenzione degli attacchi.</li>
+<li><strong>Tecnico di database e data analyst junior:</strong> organizzazione, estrazione e analisi di dati aziendali.</li>
+            <li><strong>Analista dati e consulente ERP/CRM:</strong> gestione dei flussi informativi e reportistica aziendale.</li>
+ <li><strong>Consulente tecnico per software gestionali (ERP):</strong> supporto all'implementazione e all'uso di sistemi informativi e digitalizzazione dei processi.</li>
+            <li><strong>Tecnico per soluzioni di IA:</strong> integrazione di strumenti di intelligenza artificiale nei processi d'ufficio.</li>
+            <li><strong>Addetto alla conformità e protezione dati:</strong> supporto alla gestione sicura e legale dei dati in azienda.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    Indirizzo Sistemi Informativi Aziendali (SIA) – Informatica, Economia e Diritto per il futuro.
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT (Schede, Animazioni e 3 Mini-Demo Didattiche)
+       ======================================================================== -->
+  <script>
+    // 1. GESTIONE SCHEDE ESPANDIBILI "COSA SI STUDIA"
+    const studyHeaders = document.querySelectorAll('.study-card-header');
+    studyHeaders.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const card = btn.parentElement;
+        const isOpen = card.classList.toggle('open');
+        btn.setAttribute('aria-expanded', isOpen);
+      });
+    });
+
+    document.getElementById('btn-expand-all').addEventListener('click', () => {
+      document.querySelectorAll('.study-card').forEach(card => {
+        card.classList.add('open');
+        card.querySelector('.study-card-header').setAttribute('aria-expanded', 'true');
+      });
+    });
+
+    document.getElementById('btn-collapse-all').addEventListener('click', () => {
+      document.querySelectorAll('.study-card').forEach(card => {
+        card.classList.remove('open');
+        card.querySelector('.study-card-header').setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 2. ANIMAZIONE COMPARSA ALLO SCORRIMENTO
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. MINI-QUIZ DIRITTO E DATI: "Dato personale o no?"
+    const quizData = [
+      {
+        text: 'Esempio 1 di 5: "Nome e cognome"',
+        isPersonal: true,
+        explanation: 'Esatto. Il nome e cognome identificano direttamente una persona fisica: sono dati personali protetti dal GDPR.'
+      },
+      {
+        text: 'Esempio 2 di 5: "Il colore preferito (es. blu) senza alcun nome collegato"',
+        isPersonal: false,
+        explanation: 'Corretto. Un colore da solo non permette di risalire a chi sei, quindi non è un dato personale.'
+      },
+      {
+        text: 'Esempio 3 di 5: "Indirizzo email (es. mario.rossi@esempio.it)"',
+        isPersonal: true,
+        explanation: 'Giusto. Anche un indirizzo email permette di contattare o identificare una persona precisa.'
+      },
+      {
+        text: 'Esempio 4 di 5: "Numero di telefono cellulare"',
+        isPersonal: true,
+        explanation: 'Esatto. Il numero di telefono è collegato a una persona specifica ed è un dato personale da tutelare.'
+      },
+      {
+        text: 'Esempio 5 di 5: "Il prezzo di un prodotto in negozio (es. 15,00 euro)"',
+        isPersonal: false,
+        explanation: 'Corretto. È un dato commerciale del negozio, non riguarda una persona fisica.'
+      }
+    ];
+
+    let currentQuizIndex = 0;
+
+    function answerQuiz(userChoice) {
+      const current = quizData[currentQuizIndex];
+      const fb = document.getElementById('quiz-feedback');
+      const nextBtn = document.getElementById('quiz-next');
+
+      fb.style.display = 'block';
+      if (userChoice === current.isPersonal) {
+        fb.style.color = 'var(--success)';
+        fb.textContent = 'Risposta corretta. ' + current.explanation;
+      } else {
+        fb.style.color = 'var(--danger)';
+        fb.textContent = 'Attenzione: ' + current.explanation;
+      }
+      nextBtn.style.display = 'inline-block';
+    }
+
+    function nextQuiz() {
+      currentQuizIndex = (currentQuizIndex + 1) % quizData.length;
+      document.getElementById('quiz-question').textContent = quizData[currentQuizIndex].text;
+      document.getElementById('quiz-feedback').style.display = 'none';
+      document.getElementById('quiz-next').style.display = 'none';
+    }
+
+    // 4. MINI-DEMO IA: Classificatore recensioni basato su parole chiave
+    function analyzeReview() {
+      const input = document.getElementById('ai-input').value.trim().toLowerCase();
+      const resultBox = document.getElementById('ai-result');
+      resultBox.style.display = 'block';
+
+      if (!input) {
+        resultBox.style.color = 'var(--text-main)';
+        resultBox.textContent = 'Scrivi prima una breve frase nella casella qui sopra.';
+        return;
+      }
+
+      const positiveWords = ['buon', 'ottim', 'gentil', 'veloce', 'fantast', 'super', 'consigli', 'eccellent', 'bontà', 'pulit', 'fresc', 'ador', 'top', 'piaciut'];
+      const negativeWords = ['lent', 'car', 'brutt', 'cattiv', 'pessim', 'fredd', 'scortes', 'sporc', 'delus', 'mai più', 'male', 'orribil', 'scarso'];
+
+      let score = 0;
+      positiveWords.forEach(w => { if (input.includes(w)) score++; });
+      negativeWords.forEach(w => { if (input.includes(w)) score--; });
+
+      if (score > 0) {
+        resultBox.style.color = 'var(--success)';
+        resultBox.textContent = 'Esito: Recensione POSITIVA (rilevate parole che esprimono soddisfazione).';
+      } else if (score < 0) {
+        resultBox.style.color = 'var(--danger)';
+        resultBox.textContent = 'Esito: Recensione NEGATIVA (rilevate parole che indicano una criticità).';
+      } else {
+        resultBox.style.color = 'var(--primary)';
+        resultBox.textContent = 'Esito: NEUTRA o incerta (nessuna parola chiave forte rilevata: un modello IA reale analizzerebbe l\'intero contesto).';
+      }
+    }
+
+    // 5. MINI-GIOCO SICUREZZA: Controllo robustezza password
+    function checkPassword() {
+      const pwd = document.getElementById('pwd-input').value;
+      const bar = document.getElementById('pwd-bar');
+      const fb = document.getElementById('pwd-feedback');
+
+      let points = 0;
+      if (pwd.length >= 8) points++;
+      if (pwd.length >= 12) points++;
+      if (/[A-Z]/.test(pwd)) points++;
+      if (/[0-9]/.test(pwd)) points++;
+      if (/[^A-Za-z0-9]/.test(pwd)) points++;
+
+      if (pwd.length === 0) {
+        bar.style.width = '0%';
+        fb.style.color = 'var(--text-main)';
+        fb.textContent = 'Usa almeno 12 caratteri combinando maiuscole, numeri e simboli.';
+      } else if (points <= 2) {
+        bar.style.width = '30%';
+        bar.style.backgroundColor = 'var(--danger)';
+        fb.style.color = 'var(--danger)';
+        fb.textContent = 'Livello debole: troppo corta o facile da indovinare. Aumenta la lunghezza e aggiungi simboli.';
+      } else if (points <= 4) {
+        bar.style.width = '68%';
+        bar.style.backgroundColor = 'var(--accent)';
+        fb.style.color = 'var(--accent-dark)';
+        fb.textContent = 'Livello medio: buona base, portala oltre i 12 caratteri per renderla davvero sicura.';
+      } else {
+        bar.style.width = '100%';
+        bar.style.backgroundColor = 'var(--success)';
+        fb.style.color = 'var(--success)';
+        fb.textContent = 'Livello elevato: ottima combinazione di lunghezza, maiuscole, numeri e simboli.';
+      }
+    }
+  </script>
+</body>
+</html>
